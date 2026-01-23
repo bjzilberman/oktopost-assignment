@@ -1,6 +1,15 @@
 {
-    "require": {
-        "flightphp/core": "^3.18",
-        "catfan/medoo": "^2.2"
+  "name": "oktopost/assignment",
+  "type": "project",
+  "require": {
+    "flightphp/core": "^3.14",
+    "catfan/medoo": "^2.2",
+    "firebase/php-jwt": "^6.10",
+    "cboden/ratchet": "^0.4.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
     }
+  }
 }
