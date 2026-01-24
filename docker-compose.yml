@@ -2,16 +2,17 @@ version: "3.8"
 
 services:
   php:
-    image: php:8.2-apache
+    build: .
     container_name: php_app
     ports:
       - "8080:80"
     volumes:
       - ./src:/var/www/html
     command: >
-      bash -lc "a2enmod rewrite &&
-                sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf &&
-                apache2-foreground"
+      bash -lc "
+        sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf &&
+        apache2-foreground
+      "
     depends_on:
       - mysql
     environment:
@@ -19,6 +20,9 @@ services:
       DB_NAME: app_db
       DB_USER: app_user
       DB_PASS: app_password
+      JWT_SECRET: 9f8c1a7e6e5b3d4c2f0a9b8d7c6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0
+      JWT_ISSUER: parking-api
+      JWT_TTL: 3600
 
   mysql:
     image: mysql:8.0
